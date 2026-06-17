@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Products{% endblock %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between">
+    <h3>Products</h3>
+
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#productModal">
+        + Add Product
+    </button>
+</div>
+
+<hr>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Qty</th>
+            <th>Min Stock</th>
+            <th>Unit</th>
+            <th>Location</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody id="productTable"></tbody>
+</table>
+
+<!-- MODAL (keep same as before) -->
+{% include "partials/product_modal.html" %}
+
+<script src="/static/js/products.js"></script>
+
+{% endblock %}

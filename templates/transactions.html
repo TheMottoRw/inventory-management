@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions{% endblock %}
+
+{% block content %}
+
+<h3>Transaction History</h3>
+<p class="text-muted">Track all inventory movements (IN / OUT / ADJUSTMENT)</p>
+
+<!-- FILTERS -->
+<div class="d-flex justify-content-between mb-3">
+
+    <div>
+        <select id="filterType" class="form-select d-inline w-auto">
+            <option value="">All Types</option>
+            <option value="IN">IN</option>
+            <option value="OUT">OUT</option>
+            <option value="ADJUSTMENT">ADJ</option>
+        </select>
+
+        <button class="btn btn-primary" onclick="loadTransactions()">
+            Filter
+        </button>
+    </div>
+
+    <div>
+        <button class="btn btn-success" onclick="exportExcel()">
+            Export Excel
+        </button>
+
+        <button class="btn btn-danger" onclick="exportPDF()">
+            Export PDF
+        </button>
+    </div>
+
+</div>
+
+<!-- TABLE -->
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Date</th>
+                        <th>Product</th>
+                        <th>User</th>
+                        <th>Type</th>
+                        <th>Qty</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+
+                <tbody id="txTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="/static/js/transactions.js"></script>
+
+{% endblock %}
