@@ -8,6 +8,7 @@ from flask_jwt_extended import create_access_token
 auth_bp = Blueprint("auth_bp", __name__)
 bcrypt = Bcrypt()
 
+
 @auth_bp.route("/api/register", methods=["POST"])
 def register():
     data = request.json
@@ -28,6 +29,7 @@ def register():
 
     return jsonify({"message": "User created"})
 
+
 @auth_bp.route("/api/login", methods=["POST"])
 def login():
     data = request.json
@@ -40,11 +42,14 @@ def login():
     if not bcrypt.check_password_hash(user.password, data["password"]):
         return jsonify({"message": "Invalid credentials"}), 401
 
-    token = create_access_token(identity={
-        "id": user.id,
-        "role": user.role,
-        "name": user.name
-    })
+    token = token = create_access_token(
+        identity=str(user.id),
+        additional_claims={
+            "role": user.role,
+            "email": user.email,
+            "name": user.name
+        }
+    )
 
     return jsonify({
         "token": token,
@@ -54,4 +59,3 @@ def login():
             "role": user.role
         }
     })
-

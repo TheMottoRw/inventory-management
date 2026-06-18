@@ -10,6 +10,9 @@ def login():
 def dashboard():
     return render_template("dashboard.html")
 
+@pages_bp.route("/categories")
+def categories():
+    return render_template("categories.html")
 @pages_bp.route("/products")
 def products():
     return render_template("products.html")

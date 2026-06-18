@@ -17,10 +17,11 @@ async function loadProducts() {
     let rows = "";
     let color = "";
 
-    if (p.quantity <= p.minimum_stock) {
-        color = "table-danger";
-    }
+
     data.forEach(p => {
+        if (p.quantity <= p.minimum_stock) {
+            color = "table-danger";
+        }
         rows += `
 <tr class="${color}">
     <td>${p.code}</td>
@@ -103,3 +104,24 @@ async function deleteProduct(id) {
 
     loadProducts();
 }
+async function loadCategoriesForModal() {
+
+    const res = await fetch("/api/categories", {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    const data = await res.json();
+
+    let options = `<option value="">Select Category</option>`;
+
+    data.forEach(c => {
+        options += `<option value="${c.id}">${c.name}</option>`;
+    });
+
+    document.getElementById("category_id").innerHTML = options;
+}
+
+// call it when page loads
+loadCategoriesForModal();

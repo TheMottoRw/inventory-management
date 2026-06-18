@@ -2,27 +2,10 @@
 from flask import Blueprint, request, jsonify
 from models.product import Product
 from database import db
+from helpers.auth import role_required
 
 product_bp = Blueprint("product_bp", __name__)
 
-@product_bp.route("/api/products", methods=["GET"])
-def get_products():
-    products = Product.query.all()
-
-    return jsonify([
-        {
-            "id": p.id,
-            "name": p.name,
-            "quantity": p.quantity
-        } for p in products
-    ])
-
-
-# routes/products.py
-from helpers.auth import role_required
-
-@product_bp.route("/api/products", methods=["POST"])
-@role_required(["admin"])
 @product_bp.route("/api/products", methods=["POST"])
 @role_required(["admin", "manager"])
 def create_product():

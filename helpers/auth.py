@@ -1,24 +1,26 @@
-# utils/auth.py
-from flask_jwt_extended import verify_jwt_in_request, get_jwt
 from functools import wraps
+
 from flask import jsonify
+from flask_jwt_extended import get_jwt, jwt_required
+
 
 def role_required(roles):
-    def wrapper(fn):
-        @wraps(fn)
-        def decorator(*args, **kwargs):
 
-            verify_jwt_in_request()
+    def decorator(fn):
+
+        @wraps(fn)
+        @jwt_required()
+        def wrapper(*args, **kwargs):
+
             claims = get_jwt()
 
-            user_role = claims["role"]
-
-            if user_role not in roles:
+            if claims["role"] not in roles:
                 return jsonify({
                     "message": "Access denied"
                 }), 403
 
             return fn(*args, **kwargs)
 
-        return decorator
-    return wrapper
+        return wrapper
+
+    return decorator

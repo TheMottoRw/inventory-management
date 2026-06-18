@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>Categories</h3>
+
+<div class="card p-3 shadow-sm">
+
+    <input id="categoryName" class="form-control mb-2" placeholder="Category name">
+
+    <button class="btn btn-primary" onclick="addCategory()">
+        Add Category
+    </button>
+
+</div>
+
+<hr>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th width="180">Actions</th>
+        </tr>
+    </thead>
+
+    <tbody id="categoryTable"></tbody>
+
+</table>
+
+<script src="/static/js/categories.js"></script>
+
+{% endblock %}

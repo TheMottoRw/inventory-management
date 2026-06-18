@@ -1,0 +1,107 @@
+<div class="modal fade" id="productModal">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="modalTitle">
+                    Add Product
+                </h5>
+
+                <button
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+
+                <input type="hidden" id="productId">
+
+
+                <input
+                    class="form-control mb-2"
+                    id="code"
+                    placeholder="Product Code">
+
+
+                <input
+                    class="form-control mb-2"
+                    id="name"
+                    placeholder="Product Name">
+
+
+                <select
+                    id="category_id"
+                    class="form-select mb-2">
+
+                    <option value="">
+                        Select Category
+                    </option>
+
+                </select>
+
+
+                <input
+                    type="number"
+                    class="form-control mb-2"
+                    id="quantity"
+                    placeholder="Quantity">
+
+
+                <input
+                    type="number"
+                    class="form-control mb-2"
+                    id="minimum_stock"
+                    placeholder="Minimum Stock">
+
+
+                <input
+                    class="form-control mb-2"
+                    id="unit"
+                    placeholder="Unit">
+
+
+                <input
+                    class="form-control mb-2"
+                    id="location"
+                    placeholder="Location">
+
+
+            </div>
+
+
+            <div class="modal-footer">
+
+
+                <button
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Close
+
+                </button>
+
+
+                <button
+                    class="btn btn-success"
+                    onclick="saveProduct()">
+
+                    Save
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>

@@ -55,7 +55,7 @@ def get_transactions():
     return jsonify(result)
 
 @transactions_bp.route("/api/transactions/export/excel")
-@role_required(["admin", "manager"])
+# @role_required(["admin", "manager"])
 def export_excel():
 
     tx_type = request.args.get("type")
@@ -90,7 +90,7 @@ def export_excel():
     )
 
 @transactions_bp.route("/api/transactions/export/pdf")
-@role_required(["admin", "manager"])
+# @role_required(["admin", "manager"])
 def export_pdf():
 
     tx_type = request.args.get("type")

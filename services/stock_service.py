@@ -6,7 +6,7 @@ from database import db
 
 def stock_in(product_id, qty, user_id, desc):
     product = Product.query.get(product_id)
-    product.quantity += qty
+    product.quantity += float(qty)
 
     tx = Transaction(
         product_id=product_id,
@@ -23,10 +23,10 @@ def stock_in(product_id, qty, user_id, desc):
 def stock_out(product_id, qty, user_id, desc):
     product = Product.query.get(product_id)
 
-    if product.quantity < qty:
+    if product.quantity < float(qty):
         return "Insufficient stock"
 
-    product.quantity -= qty
+    product.quantity -= float(qty)
 
     tx = Transaction(
         product_id=product_id,
